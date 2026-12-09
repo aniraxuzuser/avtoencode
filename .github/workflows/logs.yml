@@ -1,0 +1,57 @@
+name: Log yiguvchi (diagnostika)
+
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Oxirgi nechta run logi olinsin"
+        default: "6"
+  repository_dispatch:
+    types: [collect-logs]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Loglarni yigish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COUNT: ${{ github.event.inputs.count || '6' }}
+        run: |
+          mkdir -p logs
+          REPO="${GITHUB_REPOSITORY}"
+          echo "Runlar ro'yxati..."
+          gh run list -R "$REPO" --limit "$COUNT" --json databaseId,name,status,conclusion,createdAt \
+            --jq '.[] | "\(.databaseId) \t \(.name) \t \(.status) \t \(.conclusion) \t \(.createdAt)"' | tee logs/_runs.txt
+
+          while IFS=$'\t' read -r rid rname rstatus rconcl rdate; do
+            rid=$(echo "$rid" | tr -d ' ')
+            safe=$(echo "$rname" | tr ' /' '__' | cut -c1-40)
+            echo "== $rid $safe ($rstatus/$rconcl)"
+            # har job uchun log
+            for jid in $(gh api "repos/$REPO/actions/runs/$rid/jobs" --paginate --jq '.jobs[].id'); do
+              f="logs/run${rid}_job${jid}.log"
+              gh api "repos/$REPO/actions/jobs/$jid/logs" > "$f" 2>&1 || true
+              echo "   job $jid -> $(wc -l < "$f") qator"
+            done
+          done < logs/_runs.txt
+
+      - name: Xato qatorlarini ajratish
+        run: |
+          grep -ri "wrong file_id\|bleach\|error\|fail\|Bad Request" logs --include="*.log" -h | sort | uniq -c | sort -rn | head -60 > logs/_errors.txt || true
+          cat logs/_errors.txt || true
+
+      - name: Commit & push
+        run: |
+          git config user.name "log-bot"
+          git config user.email "log-bot@users.noreply.github.com"
+          git add logs || true
+          git commit -m "logs: diagnostika $(date -u +%Y-%m-%d_%H:%M)" || echo "hech narsa ozgarmadi"
+          git push
