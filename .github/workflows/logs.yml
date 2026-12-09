@@ -5,7 +5,7 @@ on:
     inputs:
       count:
         description: "Oxirgi nechta run logi olinsin"
-        default: "6"
+        default: "12"
   repository_dispatch:
     types: [collect-logs]
   push:
