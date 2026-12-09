@@ -8,6 +8,9 @@ on:
         default: "6"
   repository_dispatch:
     types: [collect-logs]
+  push:
+    branches: [main]
+    paths: ['.trigger-logs']
 
 permissions:
   contents: write
