@@ -1,6 +1,6 @@
-48232589971 	 Log yiguvchi (diagnostika) 	 in_progress 	  	 2026-12-09T04:59:38Z
+48232742353 	 Log yiguvchi (diagnostika) 	 in_progress 	  	 2026-12-09T05:00:46Z
+48232724703 	 Log yiguvchi (diagnostika) 	 completed 	 failure 	 2026-12-09T05:00:39Z
+48232589971 	 Log yiguvchi (diagnostika) 	 completed 	 success 	 2026-12-09T04:59:38Z
 48228993584 	 Avto-kodlash 1080p (H.265) 	 in_progress 	  	 2026-12-09T04:30:29Z
 48212279615 	 Kanaldagi eski asl video bo'laklarini tozalash 	 completed 	 success 	 2026-12-09T02:20:33Z
 48195135686 	 Avto-kodlash 720p (H.265) 	 in_progress 	  	 2026-12-09T00:20:32Z
-48185726967 	 Avto-kodlash 1080p (H.265) 	 completed 	 cancelled 	 2026-12-08T23:20:32Z
-48152618158 	 Kanaldagi eski asl video bo'laklarini tozalash 	 completed 	 success 	 2026-12-08T20:20:29Z

@@ -1,3 +1,1 @@
-﻿<?xml version="1.0" encoding="utf-8"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.
-RequestId:e1211362-401e-0071-769a-87f4eb000000
-Time:2026-12-09T04:59:44.2798249Z</Message></Error>gh: HTTP 404
+the response contains terminal escape sequences; pass --allow-escape-sequences to output it anyway
